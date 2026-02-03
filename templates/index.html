@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Odyssey’s Events and Meets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+    <div class="brand">
+        <div class="logo">OD</div>
+        <h1>Odyssey’s Events and Meets</h1>
+        <p class="address">
+            14 Aurora Drive, Victoria Island<br>
+            Lagos, Nigeria
+        </p>
+    </div>
+
+    <h2>Event Feedback Form</h2>
+
+    <form method="POST">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+
+        <label for="rating">Rate our event</label>
+        <select id="rating" name="rating" required>
+            <option value="">Select rating</option>
+            <option value="5">★★★★★ Excellent</option>
+            <option value="4">★★★★ Very Good</option>
+            <option value="3">★★★ Good</option>
+            <option value="2">★★ Fair</option>
+            <option value="1">★ Poor</option>
+        </select>
+
+        <textarea name="message" placeholder="Write your feedback..." required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+</div>
+
+</body>
+</html>

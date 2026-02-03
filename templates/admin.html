@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Odyssey’s Events</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container admin">
+
+    <!-- Brand Header -->
+    <div class="brand admin-brand">
+        <div class="logo">OD</div>
+        <h1>Odyssey’s Events & Meets</h1>
+        <p class="address">Admin Feedback Dashboard</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Feedback</h3>
+            <p>{{ feedback|length }}</p>
+        </div>
+    </div>
+
+    <!-- Feedback Table -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Rating</th>
+                    <th>Feedback</th>
+                    <th>Reply</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in feedback %}
+                <tr>
+                    <td>{{ f[1] }}</td>
+                    <td>{{ f[2] }}</td>
+                    <td>
+                        <span class="rating-badge">
+                            {{ f[3] }}/5
+                        </span>
+                    </td>
+                    <td>{{ f[4] }}</td>
+                    <td>
+                        <a class="reply-btn"
+                           href="mailto:{{ f[2] }}?subject=Response from Odyssey’s Events & Meets">
+                            Reply
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

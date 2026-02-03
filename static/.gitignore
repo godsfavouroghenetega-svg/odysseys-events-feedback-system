@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+env/
+venv/
+
+# Database (optional – recommended)
+feedback.db
+
+# OS files
+.DS_Store
+Thumbs.db
