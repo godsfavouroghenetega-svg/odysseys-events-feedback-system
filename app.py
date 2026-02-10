@@ -58,8 +58,21 @@ def admin():
     db.close()
     return render_template("admin.html", feedback=data)
 
-app.run(debug=True)
+
+@app.route("/submit", methods=["POST"])
+def submit():
+    # Grab form data from the form
+    name = request.form.get("name")
+    email = request.form.get("email")
+    rating = request.form.get("rating")
+    message = request.form.get("message")
+    
+    # You can save this to a database here (sqlite3, etc.)
+    
+    # Redirect to the thank-you page
+    return redirect("/thank-you")
 @app.route("/thank-you")
 def thank_you():
     return render_template("thankyou.html")
+app.run(debug=True)
 
